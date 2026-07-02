@@ -1,0 +1,4 @@
+#!/bin/sh
+# Unix wrapper — forwards all args to cli.js
+dir=$(cd "$(dirname "$0")" && pwd)
+exec node "$dir/cli.js" "$@"
