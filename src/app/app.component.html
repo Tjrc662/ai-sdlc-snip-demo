@@ -1,5 +1,8 @@
 <main class="container">
-  <h1>✂ Snip</h1>
+  <div class="hero">
+    <h1>&#x2702; Snip</h1>
+    <p class="subtitle">Paste a URL. Get a short link instantly.</p>
+  </div>
 
   <section class="shorten">
     <form (ngSubmit)="shorten()">
@@ -31,7 +34,9 @@
   </section>
 
   <section class="links-section">
-    <h2>All links</h2>
+    <div class="links-header">
+      <h2>All links</h2>
+    </div>
     @if (links().length === 0) {
       <p class="empty">No links yet — shorten one above.</p>
     } @else {
