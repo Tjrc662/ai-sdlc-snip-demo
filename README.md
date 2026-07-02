@@ -21,6 +21,28 @@ Browser / CLI client
 | `backend/` | `backend` | [Bun](https://bun.sh), zero npm deps | `server.js` |
 | `frontend/` | `frontend` | Angular 19 SPA | `src/app/app.component.ts` |
 | `cli/` | `cli` | Node 18+, zero npm deps, CommonJS | `cli.js` |
+| `bundle/` | `bundle` | **Generated** — assembled by `scripts/build-bundle.mjs` | `server.js` |
+
+---
+
+## Bundle (Release) Branch
+
+The `bundle` branch is **generated output** — do not hand-edit it. It is assembled
+from the three source branches by running:
+
+```sh
+node scripts/build-bundle.mjs          # build + commit locally
+node scripts/build-bundle.mjs --push   # also push bundle branch + main
+```
+
+The script (zero npm deps, cross-platform):
+
+1. Updates `backend`, `frontend`, `cli` submodules to their branch tips
+2. Runs `npm install` + `ng build` in `frontend/`; fails loudly if `index.html` is missing
+3. Assembles `bundle/`: `server.js`, `cli.js`, `public/` (frontend build), `.env`
+   (`PUBLIC_DIR=./public`), `package.json`, `Dockerfile`, `.dockerignore`, `railway.json`
+4. Commits inside `bundle/` and bumps submodule pointers in the superproject —
+   both guarded so the script is a **safe no-op** when nothing has changed
 
 ---
 
